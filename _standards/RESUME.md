@@ -30,13 +30,16 @@ still right after. What goes stale on a release is prose like this paragraph
 and §14's table — which is the whole reason the sentence above says to count
 from the machine-readable half.
 
-**wp-email reads `Tested up to: 7.2`; the other eighteen read 7.1, and
-`bin/verify.py` accepts both until they have been run on 7.2.** Expect failures
-when they are: 7.2 filters `wp_kses_force_legacy_parser` to false, and the new
-parser re-serialises what it keeps (attributes alphabetical, `<br>` for
-`<br />`, entities decoded), so a test comparing a stored template with its
-default byte for byte fails, and one relying on the two being equal stops
-testing anything. wp-email's `html_tokens()` is the fix to copy.
+**wp-email and wp-postratings read `Tested up to: 7.2`; the other seventeen
+read 7.1, and `bin/verify.py` accepts both until they have been run on 7.2.**
+Expect failures when they are: 7.2 filters `wp_kses_force_legacy_parser` to
+false, and the new parser re-serialises what it keeps (attributes alphabetical,
+`<br>` for `<br />`, entities decoded), so a test comparing a stored template
+with its default byte for byte fails, and one relying on the two being equal
+stops testing anything. The fix is in the plugin, not the test: spell the
+shipped defaults the way 7.2 writes them, which the old parser leaves alone, so
+the 6.8 floor stands. Where the default is a translated string, replace `<br />`
+after `__()` rather than inside it, or its translations are orphaned.
 
 **All nineteen read `Tested up to: 7.1` before that, and the eleven released across
 2026-08-24 to 2026-09-02 now say so on wordpress.org; the other eight still
