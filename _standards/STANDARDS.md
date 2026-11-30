@@ -714,7 +714,7 @@ Contributors: GamerZ␣␣
 Donate link: https://lesterchan.net/site/donation/␣␣
 Tags: <five tags, comma separated>␣␣
 Requires at least: 6.8␣␣
-Tested up to: 7.1␣␣
+Tested up to: 7.2␣␣
 Stable tag: 3.0.0␣␣
 Requires PHP: 8.2␣␣
 License: GPLv2 or later␣␣
@@ -2919,7 +2919,7 @@ ahead of the directory:
 | wp-dbmanager | 4.0.0 | 3.0.0 |
 | wp-downloadmanager | 2.0.2 | 1.69.2 |
 | wp-draftsforfriends | 2.0.2 | *trunk* (1.0.2) |
-| wp-email | 3.0.0 | 2.69.4 |
+| wp-email | 3.0.0 - 3.0.1 staged in git | 2.69.4 |
 | wp-pagenavi | 3.0.1 | 2.94.6 |
 | wp-pluginsused | 2.0.1 | *trunk* (tag 1.50) |
 | wp-polls | 3.0.3 | 2.77.3 |

@@ -1,6 +1,6 @@
 # Resume here
 
-State of the consistency programme as of **2026-11-04**. Read this, then
+State of the consistency programme as of **2026-11-30**. Read this, then
 `_standards/STANDARDS.md`, which is the contract everything else follows.
 
 **In one line: the campaign is finished.** All nineteen plugins were released
@@ -10,8 +10,8 @@ is open**.
 What the release itself found is under "Closed before 2026-08-24", and it is
 the campaign's thesis proving itself one last time.
 
-**Seventeen patch releases have been staged after the campaign and released. One
-more is staged and not released: wp-postratings 2.1.0.**
+**Seventeen patch releases have been staged after the campaign and released. Two
+more are staged and not released: wp-email 3.0.1 and wp-postratings 2.1.0.**
 **The list lives in `bin/verify.py`'s
 SHIPS_AS and §14's table; count from those, never from prose here** (this
 paragraph has been wrong four times). Released 2026-08-24: freemyinternet 1.0.1,
@@ -30,7 +30,15 @@ still right after. What goes stale on a release is prose like this paragraph
 and §14's table — which is the whole reason the sentence above says to count
 from the machine-readable half.
 
-**All nineteen read `Tested up to: 7.1` in git, and the eleven released across
+**wp-email reads `Tested up to: 7.2`; the other eighteen read 7.1, and
+`bin/verify.py` accepts both until they have been run on 7.2.** Expect failures
+when they are: 7.2 filters `wp_kses_force_legacy_parser` to false, and the new
+parser re-serialises what it keeps (attributes alphabetical, `<br>` for
+`<br />`, entities decoded), so a test comparing a stored template with its
+default byte for byte fails, and one relying on the two being equal stops
+testing anything. wp-email's `html_tokens()` is the fix to copy.
+
+**All nineteen read `Tested up to: 7.1` before that, and the eleven released across
 2026-08-24 to 2026-09-02 now say so on wordpress.org; the other eight still
 show 7.0** — wp-ban, wp-commentnavi, wp-dbmanager, wp-email, wp-print,
 wp-relativedate, wp-serverinfo and wp-showhide. That count is derived from
@@ -194,8 +202,8 @@ the tree.
 ## Current state — last verified end to end 2026-09-02
 
 **All nineteen are released, green on CI at their current `HEAD`, and level
-with their remotes; wp-postratings 2.1.0 is staged in git and not yet
-released.** The twentieth repository, this one, is
+with their remotes; wp-email 3.0.1 and wp-postratings 2.1.0 are staged in git
+and not yet released.** The twentieth repository, this one, is
 level too.
 
 **Every claim in this section moves with the next commit — re-run rather than

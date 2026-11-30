@@ -61,7 +61,7 @@ SHIPS_AS = {
     "wp-dbmanager": "4.0.0",
     "wp-downloadmanager": "2.0.2",
     "wp-draftsforfriends": "2.0.2",
-    "wp-email": "3.0.0",
+    "wp-email": "3.0.1",
     "wp-pagenavi": "3.0.1",
     "wp-pluginsused": "2.0.1",
     "wp-polls": "3.0.3",
@@ -1518,8 +1518,10 @@ def verify(slug, name, prefix, port, root):
         r.check(req_php is not None and req_php.group(1) == "8.2",
                 "README Requires PHP 8.2",
                 req_php.group(1) if req_php else "missing")
-        r.check(tested is not None and tested.group(1) == "7.1",
-                "README Tested up to 7.1",
+        # Both while 7.2 rolls out, one plugin at a time; drop 7.1 when the last
+        # of the nineteen has been run on 7.2.
+        r.check(tested is not None and tested.group(1) in ("7.1", "7.2"),
+                "README Tested up to 7.1 or 7.2",
                 tested.group(1) if tested else "missing")
 
     if ci:
