@@ -58,7 +58,7 @@ SHIPS_AS = {
     "freemyinternet": "1.0.1",
     "wp-ban": "2.0.0",
     "wp-commentnavi": "2.0.0",
-    "wp-dbmanager": "4.0.0",
+    "wp-dbmanager": "4.0.1",
     "wp-downloadmanager": "2.0.2",
     "wp-draftsforfriends": "2.0.2",
     "wp-email": "3.0.1",

@@ -10,8 +10,9 @@ is open**.
 What the release itself found is under "Closed before 2026-08-24", and it is
 the campaign's thesis proving itself one last time.
 
-**Seventeen patch releases have been staged after the campaign and released. Two
-more are staged and not released: wp-email 3.0.1 and wp-postratings 2.1.0.**
+**Seventeen patch releases have been staged after the campaign and released. Three
+more are staged and not released: wp-dbmanager 4.0.1, wp-email 3.0.1 and
+wp-postratings 2.1.0.**
 **The list lives in `bin/verify.py`'s
 SHIPS_AS and §14's table; count from those, never from prose here** (this
 paragraph has been wrong four times). Released 2026-08-24: freemyinternet 1.0.1,
@@ -30,8 +31,8 @@ still right after. What goes stale on a release is prose like this paragraph
 and §14's table — which is the whole reason the sentence above says to count
 from the machine-readable half.
 
-**wp-email and wp-postratings read `Tested up to: 7.2`; the other seventeen
-read 7.1, and `bin/verify.py` accepts both until they have been run on 7.2.**
+**wp-dbmanager, wp-email and wp-postratings read `Tested up to: 7.2`; the other
+sixteen read 7.1, and `bin/verify.py` accepts both until they have been run on 7.2.**
 Expect failures when they are: 7.2 filters `wp_kses_force_legacy_parser` to
 false, and the new parser re-serialises what it keeps (attributes alphabetical,
 `<br>` for `<br />`, entities decoded), so a test comparing a stored template
@@ -205,8 +206,8 @@ the tree.
 ## Current state — last verified end to end 2026-09-02
 
 **All nineteen are released, green on CI at their current `HEAD`, and level
-with their remotes; wp-email 3.0.1 and wp-postratings 2.1.0 are staged in git
-and not yet released.** The twentieth repository, this one, is
+with their remotes; wp-dbmanager 4.0.1, wp-email 3.0.1 and wp-postratings 2.1.0
+are staged in git and not yet released.** The twentieth repository, this one, is
 level too.
 
 **Every claim in this section moves with the next commit — re-run rather than
