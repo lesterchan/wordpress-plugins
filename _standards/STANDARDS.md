@@ -2919,7 +2919,7 @@ ahead of the directory:
 | wp-dbmanager | 4.0.1 | 3.0.0 |
 | wp-downloadmanager | 2.0.3 | 1.69.2 |
 | wp-draftsforfriends | 2.0.2 | *trunk* (1.0.2) |
-| wp-email | 3.0.1 | 2.69.4 |
+| wp-email | 3.0.1 - 3.0.2 staged in git | 2.69.4 |
 | wp-pagenavi | 3.0.1 | 2.94.6 |
 | wp-pluginsused | 2.0.1 | *trunk* (tag 1.50) |
 | wp-polls | 3.0.3 | 2.77.3 |

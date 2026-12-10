@@ -10,8 +10,12 @@ is open**.
 What the release itself found is under "Closed before 2026-08-24", and it is
 the campaign's thesis proving itself one last time.
 
-**Twenty-two patch releases have been staged after the campaign and released. One
-more is staged and not released: wp-postratings 2.1.0.**
+**Twenty-two patch releases have been staged after the campaign and released. Two
+more are staged and not released: wp-email 3.0.2 and wp-postratings 2.1.0.**
+wp-email 3.0.2 fixes a Wordfence report (CVE-2026-149545, Contributor+ stored
+XSS through the `wp-email-title` post meta); acknowledge it and submit the patch
+on its vendor-portal page once released. The sweep found no other plugin that
+prints a string read from meta.
 **The list lives in `bin/verify.py`'s
 SHIPS_AS and §14's table; count from those, never from prose here** (this
 paragraph has been wrong four times). Released 2026-08-24: freemyinternet 1.0.1,
@@ -207,7 +211,7 @@ the tree.
 ## Current state — last verified end to end 2026-09-02
 
 **All nineteen are released, green on CI at their current `HEAD`, and level
-with their remotes; wp-postratings 2.1.0 is staged in git and not yet released.** The twentieth repository, this one, is
+with their remotes; wp-email 3.0.2 and wp-postratings 2.1.0 are staged in git and not yet released.** The twentieth repository, this one, is
 level too.
 
 **Every claim in this section moves with the next commit — re-run rather than
