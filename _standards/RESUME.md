@@ -10,12 +10,13 @@ is open**.
 What the release itself found is under "Closed before 2026-08-24", and it is
 the campaign's thesis proving itself one last time.
 
-**Seventeen patch releases have been staged after the campaign and released. Five
-more are staged and not released: wp-dbmanager 4.0.1, wp-email 3.0.1,
-wp-postratings 2.1.0, wp-stats 3.0.2 and wp-useronline 4.0.3.** The last two fix
-one Patchstack report each (unauthenticated shortcode injection through the
-block, disclosure 2027-01-08); submit each patch on its report page once
-released.
+**Seventeen patch releases have been staged after the campaign and released. Six
+more are staged and not released: wp-dbmanager 4.0.1, wp-downloadmanager 2.0.3,
+wp-email 3.0.1, wp-postratings 2.1.0, wp-stats 3.0.2 and wp-useronline 4.0.3.**
+wp-stats and wp-useronline fix one Patchstack report each (unauthenticated
+shortcode injection through the block, disclosure 2027-01-08); submit each patch
+on its report page once released. wp-downloadmanager fixes the same class, found
+by sweeping the other blocks for it, and was not reported.
 **The list lives in `bin/verify.py`'s
 SHIPS_AS and §14's table; count from those, never from prose here** (this
 paragraph has been wrong four times). Released 2026-08-24: freemyinternet 1.0.1,
@@ -34,8 +35,8 @@ still right after. What goes stale on a release is prose like this paragraph
 and §14's table — which is the whole reason the sentence above says to count
 from the machine-readable half.
 
-**wp-dbmanager, wp-email, wp-postratings, wp-stats and wp-useronline read
-`Tested up to: 7.2`; the other fourteen read 7.1, and `bin/verify.py` accepts both until they have been run on 7.2.**
+**wp-dbmanager, wp-downloadmanager, wp-email, wp-postratings, wp-stats and
+wp-useronline read `Tested up to: 7.2`; the other thirteen read 7.1, and `bin/verify.py` accepts both until they have been run on 7.2.**
 Expect failures when they are: 7.2 filters `wp_kses_force_legacy_parser` to
 false, and the new parser re-serialises what it keeps (attributes alphabetical,
 `<br>` for `<br />`, entities decoded), so a test comparing a stored template
@@ -209,8 +210,9 @@ the tree.
 ## Current state — last verified end to end 2026-09-02
 
 **All nineteen are released, green on CI at their current `HEAD`, and level
-with their remotes; wp-dbmanager 4.0.1, wp-email 3.0.1, wp-postratings 2.1.0,
-wp-stats 3.0.2 and wp-useronline 4.0.3 are staged in git and not yet released.** The twentieth repository, this one, is
+with their remotes; wp-dbmanager 4.0.1, wp-downloadmanager 2.0.3, wp-email 3.0.1,
+wp-postratings 2.1.0, wp-stats 3.0.2 and wp-useronline 4.0.3 are staged in git
+and not yet released.** The twentieth repository, this one, is
 level too.
 
 **Every claim in this section moves with the next commit — re-run rather than
