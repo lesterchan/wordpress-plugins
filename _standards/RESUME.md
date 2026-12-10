@@ -13,9 +13,12 @@ the campaign's thesis proving itself one last time.
 **Twenty-three patch releases have been staged after the campaign and released. One
 more is staged and not released: wp-postratings 2.1.0.**
 wp-email 3.0.2 (released 2026-12-10) fixes a Wordfence report (CVE-2026-149545,
-Contributor+ stored XSS through the `wp-email-title` post meta); acknowledge it
-and submit the patch on its vendor-portal page. The sweep found no other plugin that
-prints a string read from meta.
+Contributor+ stored XSS through the `wp-email-title` post meta); the patch is
+submitted on its vendor-portal page and awaits Wordfence's approval. The sweep
+that followed (every source a lower-privileged user writes, against every sink,
+§7.2.4) found one more: wp-postratings printed `%POST_TITLE%` raw into the
+stock listings' `title=""`, fixed in the still-unreleased 2.1.0 (`b00063f`,
+committed, not pushed).
 **The list lives in `bin/verify.py`'s
 SHIPS_AS and §14's table; count from those, never from prose here** (this
 paragraph has been wrong four times). Released 2026-08-24: freemyinternet 1.0.1,

@@ -1604,9 +1604,25 @@ The shape is the same everywhere and it asserts **both halves**:
   dropped the value entirely would pass the first assertion while corrupting the
   data, and a poll answer that silently vanishes is its own bug.
 
+**"Stored" means anything a less trusted user can write, not only the rows the
+plugin writes itself.** Post meta, a post title or excerpt, comment fields, a
+user's display name and URL, shortcode and block attributes are all written by
+Contributors, Authors, commenters or visitors, and every one of them is
+untrusted at every sink, even where the plugin only ever reads it. Core's own
+filtering does not settle the question either way: post meta gets no KSES at
+all (wp-email 3.0.2, CVE-2026-149545, a `wp-email-title` custom field printed
+raw), and what KSES does keep in a title, a quote inside an allowed tag, still
+closes an attribute it is printed into (wp-postratings 2.1.0, `%POST_TITLE%` in
+a `title=""`). So a value is escaped for its context where it meets the page,
+and a value that is HTML by design is filtered where it is read, so rows stored
+before the fix are covered too. When auditing, list the sources by who can write
+them before listing the sinks: the misses above were sinks reviewed against an
+assumption about their source.
+
 The canonical payloads are a script tag (`<script>…</script>`), an attribute
-breakout (`" onmouseover="…`) and an error-firing image (`<img src=x
-onerror="…">`). Store them **unsanitised**, straight into the row — the row a
+breakout (`" onmouseover="…`), an error-firing image (`<img src=x
+onerror="…">`) and, for anything KSES filters, a breakout that survives it
+(`<abbr title=" onmouseover=…">`). Store them **unsanitised**, straight into the row — the row a
 compromised or pre-fix install already has — because sanitising on the way in is
 the assumption under test, not a step to reproduce.
 
