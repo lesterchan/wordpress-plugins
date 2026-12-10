@@ -10,13 +10,9 @@ is open**.
 What the release itself found is under "Closed before 2026-08-24", and it is
 the campaign's thesis proving itself one last time.
 
-**Seventeen patch releases have been staged after the campaign and released. Six
-more are staged and not released: wp-dbmanager 4.0.1, wp-downloadmanager 2.0.3,
-wp-email 3.0.1, wp-postratings 2.1.0, wp-stats 3.0.2 and wp-useronline 4.0.3.**
-wp-stats and wp-useronline fix one Patchstack report each (unauthenticated
-shortcode injection through the block, disclosure 2027-01-08); submit each patch
-on its report page once released. wp-downloadmanager fixes the same class, found
-by sweeping the other blocks for it, and was not reported.
+**Twenty-one patch releases have been staged after the campaign and released. Two
+more are staged and not released: wp-downloadmanager 2.0.3, held only for CI on
+its release commit, and wp-postratings 2.1.0.**
 **The list lives in `bin/verify.py`'s
 SHIPS_AS and §14's table; count from those, never from prose here** (this
 paragraph has been wrong four times). Released 2026-08-24: freemyinternet 1.0.1,
@@ -25,7 +21,9 @@ wp-sweep 2.0.1, wp-useronline 4.0.1. Released 2026-08-28: wp-polls and
 wp-pagenavi 3.0.1. Released 2026-08-29: wp-postratings 2.0.1. Released
 2026-09-02: wp-useronline 4.0.2, wp-polls 3.0.2, wp-postratings 2.0.2,
 wp-stats 3.0.1, wp-draftsforfriends 2.0.2. Released 2026-10-02:
-wp-downloadmanager 2.0.2. Released 2026-11-04: wp-polls 3.0.3 — write-ups under the dated entries
+wp-downloadmanager 2.0.2. Released 2026-11-04: wp-polls 3.0.3. Released
+2026-12-10: wp-dbmanager 4.0.1, wp-email 3.0.1, wp-stats 3.0.2, wp-useronline
+4.0.3 — write-ups under the dated entries
 below and in each README's changelog. When Lester says ship, the
 `release-wp-plugin` skill is the path. Nothing else waits on any of them.
 
@@ -210,9 +208,8 @@ the tree.
 ## Current state — last verified end to end 2026-09-02
 
 **All nineteen are released, green on CI at their current `HEAD`, and level
-with their remotes; wp-dbmanager 4.0.1, wp-downloadmanager 2.0.3, wp-email 3.0.1,
-wp-postratings 2.1.0, wp-stats 3.0.2 and wp-useronline 4.0.3 are staged in git
-and not yet released.** The twentieth repository, this one, is
+with their remotes; wp-downloadmanager 2.0.3 and wp-postratings 2.1.0 are staged
+in git and not yet released.** The twentieth repository, this one, is
 level too.
 
 **Every claim in this section moves with the next commit — re-run rather than
@@ -243,6 +240,31 @@ What holds as of the last full check:
   the stalest claim here — re-check those first. The permalink audit of the E2E
   suites is complete.
 * **No known plugin bug is outstanding that is not already fixed in git.**
+
+## Closed 2026-12-10 - four released, two Patchstack reports fixed
+
+**wp-dbmanager 4.0.1** (trunk r3857868, tag r3857880), **wp-email 3.0.1**
+(r3857881/r3857882), **wp-stats 3.0.2** (r3857883/r3857884) and
+**wp-useronline 4.0.3** (r3857885/r3857886). WordPress 7.2 is out, which is what
+wp-dbmanager was held for. Pre-flight green, CI green on each commit shipped,
+tags free, every trunk modifications only, `assets/` unchanged, and all four
+deployed to lesterchan.net from the staged trunk and verified byte for byte
+before Lester approved.
+
+**Patchstack reported the same bug in wp-stats and wp-useronline** (researcher
+khanhdlq, disclosure 2027-01-08): core runs `do_shortcode()` over a dynamic
+block's output after `do_blocks()`, and `esc_html()`/`esc_attr()` keep square
+brackets, so a visitor-supplied `[shortcode]` ran for anyone viewing the block.
+`?stats_author=` in one, a guest's page title posted to the heartbeat in the
+other. Both shared renderers now encode every bracket in what they return. A
+sweep of the other blocks found wp-downloadmanager's `?dl_search=` in the search
+box's value (2.0.3, staged); wp-polls' URLs go through `esc_url()`, which
+already encodes brackets, and wp-email's content filter echoes rather than
+returns. Lester links each release on its report.
+
+**wordpress.org SVN would not authenticate from Claude's shell**, sandboxed or
+not: the cached credential is keychain-backed and stale, and svn cannot prompt
+without a terminal. Lester ran the commits and tags from his own terminal.
 
 ## Closed 2026-11-04 — wp-polls 3.0.3 released
 
