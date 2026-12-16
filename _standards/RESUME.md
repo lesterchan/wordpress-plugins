@@ -20,10 +20,15 @@ applies) found the others already gated, except wp-useronline's `details`
 listing, which showed anonymous callers the titles of pages members were on,
 draft previews and private posts included; fixed in wp-useronline 4.0.4
 (released 2026-12-17) by not recording such a location at all. The wp-polls
-reporter has been told it is fixed in 3.0.4. WordPress 7.2's
-wp_kses_post() drops a script element's text, which broke wp-polls' Manage
-Polls XSS e2e test; plugins whose CI has not run on 7.2 may carry the same
-assertion.
+reporter has been told it is fixed in 3.0.4. All nineteen say
+Tested up to 7.2 and have run CI on it (2026-12-17); verify.py accepts 7.2 or
+7.3. Three WordPress 7.2 changes broke tests, never plugin code: kses drops a
+script element's text along with its tags (wp-polls, wp-postviews and wp-print
+asserted the text survived), kses writes attributes back in alphabetical order
+(wp-print counted anchors as '<a href='), and kses now returns wp-ban's shipped
+message unchanged, so saving it over an absent row equals the registered
+default and update_option() writes nothing (wp-ban's restore test read back no
+row). Assert the element and the wording around a payload, never its text.
 wp-email 3.0.2 (released 2026-12-10) fixes a Wordfence report (CVE-2026-149545,
 Contributor+ stored XSS through the `wp-email-title` post meta); the patch is
 submitted on its vendor-portal page and awaits Wordfence's approval. The sweep
