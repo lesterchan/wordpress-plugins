@@ -1518,10 +1518,10 @@ def verify(slug, name, prefix, port, root):
         r.check(req_php is not None and req_php.group(1) == "8.2",
                 "README Requires PHP 8.2",
                 req_php.group(1) if req_php else "missing")
-        # Both while 7.2 rolls out, one plugin at a time; drop 7.1 when the last
-        # of the nineteen has been run on 7.2.
-        r.check(tested is not None and tested.group(1) in ("7.1", "7.2"),
-                "README Tested up to 7.1 or 7.2",
+        # The current release and the next, so 7.3 can roll out one plugin at a
+        # time; drop 7.2 when the last of the nineteen has been run on 7.3.
+        r.check(tested is not None and tested.group(1) in ("7.2", "7.3"),
+                "README Tested up to 7.2 or 7.3",
                 tested.group(1) if tested else "missing")
 
     if ci:
