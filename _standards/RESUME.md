@@ -10,8 +10,15 @@ is open**.
 What the release itself found is under "Closed before 2026-08-24", and it is
 the campaign's thesis proving itself one last time.
 
-**Twenty-three patch releases have been staged after the campaign and released. One
-more is staged and not released: wp-postratings 2.1.0.**
+**Twenty-three patch releases have been staged after the campaign and released. Two
+more are staged and not released: wp-polls 3.0.4 and wp-postratings 2.1.0.**
+wp-polls 3.0.4 fixes a privately reported REST disclosure (unauthenticated
+read of scheduled, `pollq_active` -1, polls through `polls/v1`; the reporter
+asked for a CVE and 90-day coordinated disclosure). The sweep that followed
+(every public route and nopriv action, against the visibility the front end
+applies) found the others already gated, except wp-useronline's `details`
+listing, which shows front-end page titles members are on, draft previews
+included, to anonymous callers: open, not yet fixed.
 wp-email 3.0.2 (released 2026-12-10) fixes a Wordfence report (CVE-2026-149545,
 Contributor+ stored XSS through the `wp-email-title` post meta); the patch is
 submitted on its vendor-portal page and awaits Wordfence's approval. The sweep
@@ -214,7 +221,7 @@ the tree.
 ## Current state — last verified end to end 2026-09-02
 
 **All nineteen are released, green on CI at their current `HEAD`, and level
-with their remotes; wp-postratings 2.1.0 is staged in git and not yet released.** The twentieth repository, this one, is
+with their remotes; wp-polls 3.0.4 and wp-postratings 2.1.0 are staged in git and not yet released.** The twentieth repository, this one, is
 level too.
 
 **Every claim in this section moves with the next commit — re-run rather than
