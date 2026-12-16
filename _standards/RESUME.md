@@ -19,8 +19,8 @@ asked for a CVE and 90-day coordinated disclosure). The sweep that followed
 applies) found the others already gated, except wp-useronline's `details`
 listing, which showed anonymous callers the titles of pages members were on,
 draft previews and private posts included; fixed in wp-useronline 4.0.4
-(released 2026-12-17) by not recording such a location at all. A reply to the
-wp-polls reporter is drafted in Lester's Gmail, not yet sent. WordPress 7.2's
+(released 2026-12-17) by not recording such a location at all. The wp-polls
+reporter has been told it is fixed in 3.0.4. WordPress 7.2's
 wp_kses_post() drops a script element's text, which broke wp-polls' Manage
 Polls XSS e2e test; plugins whose CI has not run on 7.2 may carry the same
 assertion.
