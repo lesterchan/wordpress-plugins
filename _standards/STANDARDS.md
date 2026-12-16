@@ -2947,7 +2947,7 @@ ahead of the directory:
 | wp-showhide | 3.0.0 | 2.0.0 |
 | wp-stats | 3.0.2 | 2.56.1 |
 | wp-sweep | 2.0.1 | 1.2.0 |
-| wp-useronline | 4.0.3 | 3.0.0 |
+| wp-useronline | 4.0.3 - 4.0.4 staged in git | 3.0.0 |
 
 Two plugins shipped a different major from what the repo long carried, and the
 reasons are kept because they generalise:
