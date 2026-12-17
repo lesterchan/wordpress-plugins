@@ -502,6 +502,18 @@ def verify(slug, name, prefix, port, root):
                 == "https://www.gnu.org/licenses/gpl-2.0.html",
                 "header License URI")
 
+        # §12. wp-dbmanager's two copies had drifted by one stray space
+        # before anything compared them.
+        import json as _json
+        try:
+            composer_meta = _json.loads(
+                read(os.path.join(root, "composer.json")) or "{}")
+        except ValueError:
+            composer_meta = {}
+        r.check(composer_meta.get("description") == header_field("Description:"),
+                "composer description matches header Description (§12)",
+                str(composer_meta.get("description")))
+
         # §3.1 the GPL block itself, byte for byte. Checking only the header
         # field above is what let one plugin ship the v2-ONLY wording under a
         # "GPLv2 or later" header for as long as it did, and let the FSF's
@@ -583,6 +595,11 @@ def verify(slug, name, prefix, port, root):
             r.check(False, "loose root JS file", entry)
         if entry.endswith(".css"):
             r.check(False, "loose root CSS file", entry)
+
+    eslint_config = read(os.path.join(root, "eslint.config.mjs"))
+    if eslint_config is not None:
+        r.check("'**/artifacts/**'" in eslint_config,
+                "eslint ignores artifacts/ (§9)")
 
     # index.php in every shipped directory. tests/ is in SKIP_DIRS for the
     # content scans but §1 still requires an index.php there, so it is walked

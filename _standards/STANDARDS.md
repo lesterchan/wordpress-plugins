@@ -2080,6 +2080,10 @@ not part of the CI contract above and verify.py does not check them.
   template the same way, so the answer stays identical across the collection.
 * `eslint.config.mjs` is copied from the template, with the single localised
   global name substituted. `npm run lint:js` must pass clean.
+* Its `ignores` must include `**/artifacts/**`, for the same reason the
+  metadata test's skip list must (§7.2): after a local e2e run, Playwright's
+  minified traces sit there and fail hundreds of formatting rules, on that
+  machine only. wp-stats did this. `verify.py` checks it.
 * Both must pass with **no** warnings, not just no errors.
 
 ### 9.1 Static analysis
