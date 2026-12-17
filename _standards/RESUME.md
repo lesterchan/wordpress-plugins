@@ -1,6 +1,6 @@
 # Resume here
 
-State of the consistency programme as of **2026-11-30**. Read this, then
+State of the consistency programme as of **2026-12-17**. Read this, then
 `_standards/STANDARDS.md`, which is the contract everything else follows.
 
 **In one line: the campaign is finished.** All nineteen plugins were released
@@ -41,7 +41,7 @@ submitted on its vendor-portal page and awaits Wordfence's approval. The sweep
 that followed (every source a lower-privileged user writes, against every sink,
 §7.2.4) found one more: wp-postratings printed `%POST_TITLE%` raw into the
 stock listings' `title=""`, fixed in the still-unreleased 2.1.0 (`b00063f`,
-committed, not pushed).
+pushed).
 **The list lives in `bin/verify.py`'s
 SHIPS_AS and §14's table; count from those, never from prose here** (this
 paragraph has been wrong four times). Released 2026-08-24: freemyinternet 1.0.1,
@@ -62,9 +62,8 @@ still right after. What goes stale on a release is prose like this paragraph
 and §14's table — which is the whole reason the sentence above says to count
 from the machine-readable half.
 
-**wp-dbmanager, wp-downloadmanager, wp-email, wp-postratings, wp-stats and
-wp-useronline read `Tested up to: 7.2`; the other thirteen read 7.1, and `bin/verify.py` accepts both until they have been run on 7.2.**
-Expect failures when they are: 7.2 filters `wp_kses_force_legacy_parser` to
+**All nineteen read `Tested up to: 7.2` in git and have run CI on it.** What
+that run taught, for the next WordPress version: 7.2 filters `wp_kses_force_legacy_parser` to
 false, and the new parser re-serialises what it keeps (attributes alphabetical,
 `<br>` for `<br />`, entities decoded), so a test comparing a stored template
 with its default byte for byte fails, and one relying on the two being equal
@@ -268,6 +267,45 @@ What holds as of the last full check:
   the stalest claim here — re-check those first. The permalink audit of the E2E
   suites is complete.
 * **No known plugin bug is outstanding that is not already fixed in git.**
+
+## Closed 2026-12-17 - GitHub housekeeping and the dev dependencies' majors
+
+Nothing here changes what a plugin does, and all of it is pushed.
+
+**GitHub, per repo (settings, not git).** Topics now include every
+wordpress.org tag, minus misspelt and duplicate ones. The repo description is
+the plugin's own description (below). Empty wikis are off. Secret scanning and
+push protection are on. All 100 open issues predated the rewrite and were
+closed as not planned, with a comment pointing at the current version. The
+old git tags stay: each marks the last version before the rewrite, and
+versions are tagged in wordpress.org SVN, never on GitHub.
+
+**Dev dependencies, all nineteen.** `@wordpress/e2e-test-utils-playwright` 3.x,
+ESLint 10 with `@wordpress/eslint-plugin` 30 and `globals` 17; Vitest 5 and
+jsdom 31 where there are unit tests; `@wordpress/scripts` 38 in the eight
+block plugins, whose lockfiles were regenerated from scratch because npm could
+not move the old ones in place. `build/` came out byte-identical, so no
+release carries a change from this. Dependabot went from 685 open alerts to 56:
+seven per block plugin, all inside `@wordpress/scripts` 38 and
+`@wordpress/eslint-plugin` at their latest, fixed only by an upstream release.
+
+Two upgrades were declined, and should stay declined until the reason moves:
+
+* **PHPUnit stays on 9** (polyfills 2). WordPress's own test library is built
+  on it, and core's `composer.json` still asks for polyfills `^1.1`.
+* **The `@wordpress/*` block packages stay where they are.** The build swaps
+  them for `window.wp.*`, so their npm version never reaches a site; a newer
+  one only invites APIs the 6.8 floor lacks. Raise the floor first, across all
+  nineteen, if a block ever needs one.
+
+**Rides along with the next release of each plugin:** the description, now one
+sentence of at most 150 characters and identical in the header, `composer.json`
+and the README summary, in wp-commentnavi, wp-dbmanager, wp-draftsforfriends,
+wp-pagenavi, wp-polls, wp-postviews, wp-relativedate, wp-serverinfo,
+wp-showhide, wp-stats, wp-sweep and wp-useronline. It shows on the Plugins
+screen, so give it a changelog line. `verify.py` now checks the header and
+`composer.json` agree, and that `eslint.config.mjs` ignores `artifacts/`
+(a local e2e run's traces failed lint:js on that machine only).
 
 ## Closed 2026-12-10 - five released, two Patchstack reports fixed
 
