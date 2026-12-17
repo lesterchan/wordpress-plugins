@@ -10,8 +10,13 @@ is open**.
 What the release itself found is under "Closed before 2026-08-24", and it is
 the campaign's thesis proving itself one last time.
 
-**Twenty-five patch releases have been staged after the campaign and released. One
-more is staged and not released: wp-postratings 2.1.0.**
+**Twenty-five patch releases have been staged after the campaign and released. Two
+more are staged and not released: wp-dbmanager 4.0.2 and wp-postratings 2.1.0.**
+wp-dbmanager 4.0.2 fixes an emailed report of data loss: Run SQL Query split
+its input on new lines, so a DELETE or UPDATE pasted across lines ran its first
+line alone and hit every row, and the WHERE line was skipped unreported. It now
+splits on semicolons outside quotes and comments, and reports what it does not
+run. Lines without semicolons fail as one query (BREAKING, with an FAQ).
 wp-polls 3.0.4 (released 2026-12-17) fixes a privately reported REST disclosure (unauthenticated
 read of scheduled, `pollq_active` -1, polls through `polls/v1`; the reporter
 asked for a CVE and 90-day coordinated disclosure). The sweep that followed
@@ -231,7 +236,7 @@ the tree.
 ## Current state — last verified end to end 2026-09-02
 
 **All nineteen are released, green on CI at their current `HEAD`, and level
-with their remotes; wp-postratings 2.1.0 is staged in git and not yet released.** The twentieth repository, this one, is
+with their remotes; wp-dbmanager 4.0.2 and wp-postratings 2.1.0 are staged in git and not yet released.** The twentieth repository, this one, is
 level too.
 
 **Every claim in this section moves with the next commit — re-run rather than
