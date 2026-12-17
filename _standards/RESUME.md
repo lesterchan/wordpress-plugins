@@ -33,7 +33,8 @@ asserted the text survived), kses writes attributes back in alphabetical order
 (wp-print counted anchors as '<a href='), and kses now returns wp-ban's shipped
 message unchanged, so saving it over an absent row equals the registered
 default and update_option() writes nothing (wp-ban's restore test read back no
-row). Assert the element and the wording around a payload, never its text.
+row; wp-ban `ddfc4f5` now adds the row on that save, in git with no version
+bump, so it ships with the next wp-ban release). Assert the element and the wording around a payload, never its text.
 wp-email 3.0.2 (released 2026-12-10) fixes a Wordfence report (CVE-2026-149545,
 Contributor+ stored XSS through the `wp-email-title` post meta); the patch is
 submitted on its vendor-portal page and awaits Wordfence's approval. The sweep
