@@ -82,7 +82,7 @@ above is a snapshot like the install counts.
 | `_standards/templates/` | The files every plugin copies verbatim, with `{{SLUG}}`-style placeholders. |
 | `_standards/demo/` | Fixtures for the shared demo harness. |
 | `bin/` | The tooling below. |
-| `.wp-env.json` | All nineteen plugins in one WordPress, on ports 8888/8889. |
+| `.wp-env.json`, `.wp-env.tests.json` | All nineteen plugins in one WordPress: the dev site on 8888, the tests site (`bin/test-all.sh`) on 8889. |
 
 ## Getting started
 
@@ -102,6 +102,7 @@ wordpress-plugins/          ← this repository
 ├── _standards/
 ├── bin/
 ├── .wp-env.json
+├── .wp-env.tests.json
 ├── freemyinternet/         ← each of these is its own repository,
 ├── wp-ban/                    untracked here, cloned separately
 ├── …

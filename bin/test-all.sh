@@ -4,9 +4,10 @@
 #
 # The per-plugin bin/test.sh scripts each bring up their own container pair,
 # which is right when you are working on a single plugin but wasteful when you
-# want to know whether all nineteen still pass. This uses the .wp-env.json in
+# want to know whether all nineteen still pass. This uses .wp-env.tests.json in
 # this directory, which mounts all nineteen plugins into a single WordPress
-# install on ports 8888/8889, so the whole sweep costs one container start.
+# install on port 8889 (the dev site is .wp-env.json on 8888), so the whole
+# sweep costs one container start.
 #
 #   bash bin/test-all.sh                    # every plugin, single site
 #   bash bin/test-all.sh --multisite        # every plugin, as a network
@@ -64,7 +65,7 @@ if [ ${#PLUGINS[@]} -eq 0 ]; then
 fi
 
 echo "==> Starting the all-plugins wp-env (PHP ${WP_ENV_PHP_VERSION:-default}, core ${WP_ENV_CORE:-default})"
-npx --yes @wordpress/env start
+npx --yes @wordpress/env start --config=.wp-env.tests.json
 
 FAILED=()
 
@@ -76,7 +77,7 @@ for slug in "${PLUGINS[@]}"; do
 	echo "==> $slug ($CONFIG)"
 	echo "=============================================================="
 
-	npx --yes @wordpress/env run tests-cli --env-cwd="$CWD" \
+	npx --yes @wordpress/env run cli --config=.wp-env.tests.json --env-cwd="$CWD" \
 		composer install --no-interaction --no-progress
 
 	# Keep going after a failure so one broken plugin does not hide the state
@@ -90,7 +91,7 @@ for slug in "${PLUGINS[@]}"; do
 	# have reached its own verdict, and treat a missing verdict as a failure.
 	OUT=$(mktemp)
 
-	if ! npx --yes @wordpress/env run tests-cli --env-cwd="$CWD" \
+	if ! npx --yes @wordpress/env run cli --config=.wp-env.tests.json --env-cwd="$CWD" \
 		vendor/bin/phpunit -c "$CONFIG" 2>&1 | tee "$OUT"; then
 		FAILED+=( "$slug" )
 	elif ! grep -qE '^(OK \(|OK, but |FAILURES!|ERRORS!|No tests executed)' "$OUT"; then

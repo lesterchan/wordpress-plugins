@@ -21,8 +21,9 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-# slug -> (display name, class prefix, port). Slug-alphabetical; ports two apart
-# so port and testsPort can never collide. 8888/8889 are the all-plugins env.
+# slug -> (display name, class prefix, port). Slug-alphabetical; ports two apart:
+# port is the dev site (.wp-env.json), port + 1 the tests site (.wp-env.tests.json).
+# 8888/8889 are the all-plugins env.
 PLUGINS = [
     ("freemyinternet", "FreeMyInternet", "FreeMyInternet", 8890),
     ("wp-ban", "WP-Ban", "WP_Ban", 8892),
@@ -558,10 +559,41 @@ def verify(slug, name, prefix, port, root):
         r.check(False, ".wp-env.json missing")
     else:
         r.check('"port": %d' % port in env, "wp-env port", "want %d" % port)
-        r.check('"testsPort": %d' % (port + 1) in env, "wp-env testsPort",
-                "want %d" % (port + 1))
+        # wp-env deprecated its built-in tests environment; without this it
+        # still starts a second, hidden one per config file.
+        r.check('"testsEnvironment": false' in env, "wp-env testsEnvironment false")
+        r.check('"testsPort"' not in env and '"env"' not in env,
+                "wp-env has no testsPort/env (tests site is .wp-env.tests.json)")
         r.check("schemas.wp.org" in env, "wp-env $schema present")
         r.check('"WP_DEBUG": true' in env, "wp-env WP_DEBUG")
+
+    tenv = read(os.path.join(root, ".wp-env.tests.json"))
+    if tenv is None:
+        r.check(False, ".wp-env.tests.json missing")
+    else:
+        r.check('"port": %d' % (port + 1) in tenv, "wp-env tests port",
+                "want %d" % (port + 1))
+        r.check('"testsEnvironment": false' in tenv,
+                "wp-env tests testsEnvironment false")
+        r.check('"WP_DEBUG": true' in tenv, "wp-env tests WP_DEBUG")
+        r.check('"phpVersion": "8.2"' in tenv, "wp-env tests phpVersion 8.2")
+        # The e2e theme shim only reaches the browser if the tests site maps it.
+        if os.path.isdir(os.path.join(root, "tests", "e2e", "mu-plugins")):
+            r.check('"wp-content/mu-plugins": "./tests/e2e/mu-plugins"' in tenv,
+                    "wp-env tests maps tests/e2e/mu-plugins")
+
+    # The tests site is addressed by its config file; tests-cli no longer exists.
+    for rel in ("bin/test.sh", "bin/test-e2e.sh", ".github/workflows/ci.yml",
+                "tests/e2e/helpers.js"):
+        text = read(os.path.join(root, rel))
+        if text is None:
+            continue
+        r.check("tests-cli" not in text, "%s does not use tests-cli" % rel)
+    for runner in ("bin/test.sh", "bin/test-e2e.sh"):
+        text = read(os.path.join(root, runner))
+        if text is not None:
+            r.check("start --config=.wp-env.tests.json" in text,
+                    "%s starts the tests config" % runner)
 
     r.check(not os.path.exists(os.path.join(root, ".wp-env.override.json")),
             ".wp-env.override.json deleted")
@@ -569,7 +601,8 @@ def verify(slug, name, prefix, port, root):
 
     gitignore = read(os.path.join(root, ".gitignore")) or ""
     for entry in ("vendor/", "node_modules/", ".idea/",
-                  ".wp-env.override.json", ".phpunit.result.cache"):
+                  ".wp-env.override.json", ".wp-env.tests.override.json",
+                  ".phpunit.result.cache"):
         r.check(entry in gitignore, ".gitignore entry", entry)
 
     # --- §1 layout ----------------------------------------------------------

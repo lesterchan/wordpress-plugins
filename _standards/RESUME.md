@@ -157,7 +157,7 @@ differences between two plugins are name, features and capability.
 * `_standards/templates/` — the files each plugin copies verbatim, placeholders
   `{{SLUG}}` `{{NAME}}` `{{CLASS}}` `{{UNDER}}` `{{UPPER}}` `{{L10N}}`
   `{{DESCRIPTION}}`.
-* `.wp-env.json` — all 19 plugins in one WordPress on 8888/8889.
+* `.wp-env.json` / `.wp-env.tests.json` — all 19 plugins in one WordPress: dev on 8888, tests on 8889.
 * `bin/verify.py` — mechanical checker, not every check applying to every
   plugin. `python3 bin/verify.py [slug…] [--quiet]`; exit status is the failure
   count. Count the checks with `grep -c '\.check(' bin/verify.py` rather than
@@ -864,7 +864,7 @@ time somebody installs something.
   Both pagination plugins have a "the fixture really is more than one page"
   test for exactly this.
 * **Template-tag plugins need a theme shim** — a mu-plugin under
-  `tests/e2e/mu-plugins`, mapped by `env.tests.mappings` in `.wp-env.json`, and
+  `tests/e2e/mu-plugins`, mapped by `mappings` in `.wp-env.tests.json`, and
   **guarded on `PHP_SAPI === 'cli'`** because PHPUnit shares that environment. A
   fixture forcing comment paging on made a unit test fail while the plugin was
   behaving perfectly.
@@ -973,7 +973,7 @@ one assertion with a different argument.
   nearly recorded as unproven. Injecting the same value and calling phpunit
   directly —
 
-      npx @wordpress/env run tests-cli --env-cwd=wp-content/plugins/<slug> \
+      npx @wordpress/env run cli --config=.wp-env.tests.json --env-cwd=wp-content/plugins/<slug> \
         vendor/bin/phpunit -c phpunit.xml.dist --filter Metadata
 
   — failed exactly as it should. **Mutate the source and rebuild, or bypass the
@@ -1333,9 +1333,14 @@ made.
   `WP_DraftsForFriends_Shares::delete_for_post()` is hooked to `deleted_post`
   and fires before the table exists. Noise, not a failure.
 
-* `bin/test-all.sh` triggers a wp-env deprecation about
-  `testsEnvironment`/`env`/`testsPort`. §10 pins that `.wp-env.json` shape in
-  all 19, so it will need changing together when wp-env drops them.
+* **wp-env's tests environment is gone (2026-12-18).** wp-env 12 deprecated
+  `testsPort`/`env.tests` (every run warned), so all 19 and the root moved the
+  tests site into `.wp-env.tests.json`, started and run with
+  `--config=.wp-env.tests.json` (§10). Two traps on the way: `"testsEnvironment":
+  false` is needed in **both** files, or wp-env still starts a hidden second
+  environment per file; and `env.tests` held per-plugin extras (six e2e
+  `mu-plugins` mappings, wp-postviews' `WP_CACHE`) that a naive split drops,
+  silently for PHPUnit, fatally for e2e. `verify.py` now checks both.
 
 ## Is the collection compliant? What checks what
 

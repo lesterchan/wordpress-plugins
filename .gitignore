@@ -39,6 +39,7 @@ artifacts/
 # Local wp-env overrides: ports and PHP versions somebody has changed for their
 # own machine, which must not be pushed onto everybody else's.
 .wp-env.override.json
+.wp-env.tests.override.json
 
 # Byproducts.
 __pycache__/

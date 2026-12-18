@@ -1663,9 +1663,9 @@ found bugs no unit test could — an unticked checkbox that could never be
 unticked, a settings page with no success notice, a stored XSS.
 
 **Scaffolding is copied, never invented.** `_standards/templates/` holds
-`playwright.config.js` (reads `testsPort` from `.wp-env.json`, `workers: 1`,
+`playwright.config.js` (reads the tests port from `.wp-env.tests.json`, `workers: 1`,
 retries CI-only), `bin/test-e2e.sh`, `tests/e2e/global-setup.js`, and
-`tests/e2e/index.php`. `bin/test-e2e.sh` exists because **the tests wp-env
+`tests/e2e/index.php`. `bin/test-e2e.sh` exists because **the tests site
 starts a plugin that is inactive and a site with no theme** — PHPUnit needs
 neither, so wp-env provides neither, and a browser handed that site gets "not
 allowed to access this page" on every screen and a blank front page. The script
@@ -1706,7 +1706,7 @@ below because they cost real time here.
 it, so the screen is exercised by the tests that depend on it. Data a person
 could not type — a question holding a `<script>`, a row shaped as an older
 release wrote it — goes straight into storage. Custom tables have **no REST
-route**, so those fixtures go through `npx wp-env run tests-cli wp eval`; posts
+route**, so those fixtures go through `npx wp-env run cli --config=.wp-env.tests.json wp eval`; posts
 and comments go through `requestUtils`. Four rules the suites paid for:
 
 * **Payloads travel base64-encoded, not inline.** A poll question of quotes,
@@ -2141,7 +2141,8 @@ than degrading and the run then reports a crashed worker instead of the errors.
 
 ## 10. wp-env
 
-`.wp-env.json`, committed, identical apart from the two ports:
+Two committed config files, identical in every repo apart from the ports and
+the per-plugin extras below. `.wp-env.json` is the dev site:
 
 ```json
 {
@@ -2149,32 +2150,49 @@ than degrading and the run then reports a crashed worker instead of the errors.
 	"core": null,
 	"plugins": [ "." ],
 	"phpVersion": "8.2",
+	"testsEnvironment": false,
 	"port": <PORT>,
-	"testsPort": <PORT+1>,
 	"config": {
 		"WP_DEBUG": true,
 		"WP_DEBUG_DISPLAY": true,
 		"SCRIPT_DEBUG": true
-	},
-	"env": {
-		"tests": {
-			"config": {
-				"WP_DEBUG": true
-			}
-		}
 	}
 }
 ```
 
-`.wp-env.override.json` is **deleted and gitignored** in every repo. It is a
-local-and-CI override mechanism; committing it is what caused the port
-collisions. CI writes its own when it needs one.
+`.wp-env.tests.json` is the site PHPUnit and Playwright run against: the same,
+with `"port": <PORT+1>`.
 
-Ports, assigned in slug-alphabetical order, two apart so `port` and `testsPort`
+wp-env 12 deprecated its built-in tests environment (`testsPort`, `env.tests`)
+in favour of one environment per config file, chosen with `--config`, so the
+tests site is its own file (since 2026-12-18). **`"testsEnvironment": false` is
+required in both files**: without it wp-env still starts a hidden second
+environment for each file, which doubled every stack and made the wp-polls e2e
+suite slow and flaky until it was set. Address the tests site as
+`npx wp-env start --config=.wp-env.tests.json` and
+`npx wp-env run cli --config=.wp-env.tests.json ...`; `tests-cli` no longer
+exists. `verify.py` checks both files, the ports and that no runner still says
+`tests-cli`.
+
+Per-plugin extras belong in `.wp-env.tests.json` only, because the old
+`env.tests` block applied to the tests site alone:
+
+* the six plugins with an e2e theme shim (freemyinternet, wp-ban,
+  wp-commentnavi, wp-pagenavi, wp-pluginsused, wp-print) map
+  `"wp-content/mu-plugins": "./tests/e2e/mu-plugins"`, which `verify.py` requires
+  whenever that folder exists;
+* wp-postviews sets `"WP_CACHE": true` in its tests `config`.
+
+`.wp-env.override.json` and `.wp-env.tests.override.json` are **deleted and
+gitignored** in every repo. They are a local-and-CI override mechanism;
+committing one is what caused the port collisions. CI writes its own when it
+needs one.
+
+Ports, assigned in slug-alphabetical order, two apart so the dev and tests ports
 can never collide. `8888`/`8889` are reserved for the all-plugins environment at
 the root of this folder.
 
-| # | Plugin | port | testsPort |
+| # | Plugin | dev port | tests port |
 |---|---|---|---|
 | 1 | freemyinternet | 8890 | 8891 |
 | 2 | wp-ban | 8892 | 8893 |
