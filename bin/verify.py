@@ -915,7 +915,7 @@ def verify(slug, name, prefix, port, root):
         r.check("permissions:" in ci, "CI permissions block")
         r.check(ci.count("- php:") == 6, "CI matrix has 6 rows",
                 "found %d" % ci.count("- php:"))
-        r.check("'8.5'" in ci, "CI tests PHP 8.5")
+        r.check("'8.6'" in ci, "CI tests PHP 8.6")
         r.check(ci.count("multisite: true") == 3, "CI has 3 multisite rows",
                 "found %d" % ci.count("multisite: true"))
         r.check("wp-content/plugins/%s" % slug in ci, "CI env-cwd slug")

@@ -131,7 +131,7 @@ differences between two plugins are name, features and capability.
 |---|---|
 | Public identifier renames | Full canonicalisation **with** migration — shipped in the 2026-08 majors. The migrations stay live for sites upgrading from pre-revamp versions. |
 | Class naming | Prefix everything: `WP_Email_Admin`, `WP_Print_Admin`. `freemyinternet` keeps `FreeMyInternet_*`. |
-| CI matrix | **6 PHPUnit rows — every supported stack in both modes:** WP 6.8/PHP 8.2, WP latest/PHP 8.2, WP latest/PHP 8.5, each single **and** multisite. Plus phpcs and JS jobs, so 8 checks on a JS plugin and 7 without. Multisite runs on the floor too: that is where it breaks. |
+| CI matrix | **6 PHPUnit rows — every supported stack in both modes:** WP 6.8/PHP 8.2, WP latest/PHP 8.2, WP latest/PHP 8.6, each single **and** multisite. Plus phpcs and JS jobs, so 8 checks on a JS plugin and 7 without. Multisite runs on the floor too: that is where it breaks. |
 | Admin UI | Full Settings API rewrite everywhere, one menu rule (§4.1), `WP_List_Table` for all tabular screens. |
 | Renamed hooks that were public in the last SVN release | **Dropped outright.** No `apply_filters_deprecated()` shims. Every one documented under `## Upgrade Notice`. |
 | Versioning | The campaign was folded into one major per plugin, released 2026-08-09/10 — wp-dbmanager and wp-useronline skipped a number, see §14. Post-release work gets its own version, staged first in `verify.py`'s `SHIPS_AS`. |

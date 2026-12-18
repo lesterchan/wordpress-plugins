@@ -1936,8 +1936,8 @@ modes, no special cases:
 | 6.8 | 8.2 | multisite |
 | latest | 8.2 | single |
 | latest | 8.2 | multisite |
-| latest | 8.5 | single |
-| latest | 8.5 | multisite |
+| latest | 8.6 | single |
+| latest | 8.6 | multisite |
 
 Action versions, pinned identically everywhere:
 `actions/checkout@v7`, `actions/setup-node@v7` (node 24),
