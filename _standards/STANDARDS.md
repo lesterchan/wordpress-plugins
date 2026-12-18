@@ -1706,7 +1706,8 @@ below because they cost real time here.
 it, so the screen is exercised by the tests that depend on it. Data a person
 could not type — a question holding a `<script>`, a row shaped as an older
 release wrote it — goes straight into storage. Custom tables have **no REST
-route**, so those fixtures go through `npx wp-env run cli --config=.wp-env.tests.json wp eval`; posts
+route**, so those fixtures go through `wpEval()`, which runs `wp eval` by `docker exec` into the tests
+site's running cli container (about 0.3s a call, against 7-8s for `wp-env run`, its fallback); posts
 and comments go through `requestUtils`. Four rules the suites paid for:
 
 * **Payloads travel base64-encoded, not inline.** A poll question of quotes,
