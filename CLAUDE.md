@@ -14,15 +14,24 @@ wordpress.org on its own schedule; the plugin directories are deliberately
 untracked, which is why `git status` here shows none of their changes. See
 `.gitignore`, which lists them by name rather than by pattern and says why.
 
-## Read in this order
+## What to read
+
+The first two files are long, about 270 KB together, so read the parts the task
+needs. List a file's headings with `grep -n '^##' <file>` and open the matching
+section.
 
 1. **[`_standards/STANDARDS.md`](_standards/STANDARDS.md)** — the contract every
-   plugin is held to, and the reason this repository exists.
-2. **[`_standards/RESUME.md`](_standards/RESUME.md)** — the current state: what
-   is finished, what is in flight, what is known broken, and which findings are
-   still open. Written for somebody picking the work up cold.
+   plugin is held to, and the reason this repository exists. Read the section
+   covering what you are about to change before changing it. Read all of it for a
+   new plugin or a pass across the whole collection.
+2. **[`_standards/RESUME.md`](_standards/RESUME.md)** — the current state. The
+   opening, before the first `##`, says what is staged, released and open; read
+   that first when picking work up. "Traps", "E2E lessons that will recur" and
+   "CI and your machine are not the same environment" are for work on tests and
+   tooling. The "Closed ..." sections are history.
 3. The plugin's own **`CLAUDE.md`**, for what that plugin's code cannot tell
-   you. Where a plugin's file and the standard disagree, the standard wins.
+   you, and the file in its `.claude/rules/` for the part you are touching, where
+   it has any. Where a plugin's file and the standard disagree, the standard wins.
 
 ## Plugin `CLAUDE.md` files are standalone, and must stay that way
 
@@ -47,9 +56,11 @@ reintroduced:
   hashes are fine: those resolve in its own history.
 
 Nothing is lost by leaving the pointers out, because anyone working across the
-set reads STANDARDS.md and RESUME.md first anyway — that is what the order above
-is for. `_standards/` and this file are the campaign's memory; the plugin files
-are the plugin's.
+set has STANDARDS.md and RESUME.md to hand anyway — that is what the list above
+is for. The same test applies to a plugin's `.claude/rules/` files, which hold
+the detail that only matters for one part of it (the longer plugins split out
+tests, blocks and WP-CLI). `_standards/` and this file are the campaign's memory;
+the plugin files are the plugin's.
 
 ## Working here
 
