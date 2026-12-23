@@ -62,7 +62,7 @@ SHIPS_AS = {
     "wp-dbmanager": "4.0.2",
     "wp-downloadmanager": "2.0.3",
     "wp-draftsforfriends": "2.0.2",
-    "wp-email": "3.0.2",
+    "wp-email": "3.0.3",
     "wp-pagenavi": "3.0.1",
     "wp-pluginsused": "2.0.1",
     "wp-polls": "3.0.4",
