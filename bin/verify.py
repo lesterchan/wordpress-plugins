@@ -57,24 +57,24 @@ STORES_NOTHING = {"wp-relativedate", "wp-showhide", "wp-serverinfo", "wp-sweep"}
 
 SHIPS_AS = {
     "freemyinternet": "1.0.1",
-    "wp-ban": "2.0.0",
+    "wp-ban": "2.0.1",
     "wp-commentnavi": "2.0.0",
     "wp-dbmanager": "4.0.2",
-    "wp-downloadmanager": "2.0.3",
-    "wp-draftsforfriends": "2.0.2",
+    "wp-downloadmanager": "2.0.4",
+    "wp-draftsforfriends": "2.0.3",
     "wp-email": "3.0.3",
     "wp-pagenavi": "3.0.1",
     "wp-pluginsused": "2.0.1",
-    "wp-polls": "3.0.4",
+    "wp-polls": "3.0.5",
     "wp-postratings": "2.1.0",
-    "wp-postviews": "2.0.1",
+    "wp-postviews": "2.0.2",
     "wp-print": "3.0.0",
     "wp-relativedate": "2.0.0",
     "wp-serverinfo": "3.0.0",
     "wp-showhide": "3.0.0",
     "wp-stats": "3.0.2",
     "wp-sweep": "2.0.1",
-    "wp-useronline": "4.0.4",
+    "wp-useronline": "4.0.5",
 }
 
 README_FIELDS = [

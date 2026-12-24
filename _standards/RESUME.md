@@ -10,8 +10,12 @@ is open**.
 What the release itself found is under "Closed before 2026-08-24", and it is
 the campaign's thesis proving itself one last time.
 
-**Twenty-five patch releases have been staged after the campaign and released. Two
-more are staged and not released: wp-dbmanager 4.0.2 and wp-postratings 2.1.0.**
+**Twenty-five patch releases have been staged after the campaign and released. Nine
+more are staged and not released: wp-ban 2.0.1, wp-dbmanager 4.0.2,
+wp-downloadmanager 2.0.4, wp-draftsforfriends 2.0.3, wp-email 3.0.3, wp-polls
+3.0.5, wp-postratings 2.1.0, wp-postviews 2.0.2 and wp-useronline 4.0.5.**
+Eight of them (all but wp-email) fix the WP-CLI list commands, which answered an
+empty list with a sentence whatever `--format` asked for. Only the table says it in words now.
 wp-dbmanager 4.0.2 fixes an emailed report of data loss: Run SQL Query split
 its input on new lines, so a DELETE or UPDATE pasted across lines ran its first
 line alone and hit every row, and the WHERE line was skipped unreported. It now

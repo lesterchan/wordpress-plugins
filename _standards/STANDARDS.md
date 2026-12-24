@@ -2953,24 +2953,24 @@ ahead of the directory:
 | Plugin | Live on wordpress.org | Pre-revamp release |
 |---|---|---|
 | freemyinternet | 1.0.1 | *trunk* (0.01) |
-| wp-ban | 2.0.0 | 1.69.2 |
+| wp-ban | 2.0.0 - 2.0.1 staged in git | 1.69.2 |
 | wp-commentnavi | 2.0.0 | *trunk* (tag 1.10) |
 | wp-dbmanager | 4.0.1 - 4.0.2 staged in git | 3.0.0 |
-| wp-downloadmanager | 2.0.3 | 1.69.2 |
-| wp-draftsforfriends | 2.0.2 | *trunk* (1.0.2) |
+| wp-downloadmanager | 2.0.3 - 2.0.4 staged in git | 1.69.2 |
+| wp-draftsforfriends | 2.0.2 - 2.0.3 staged in git | *trunk* (1.0.2) |
 | wp-email | 3.0.2 - 3.0.3 staged in git | 2.69.4 |
 | wp-pagenavi | 3.0.1 | 2.94.6 |
 | wp-pluginsused | 2.0.1 | *trunk* (tag 1.50) |
-| wp-polls | 3.0.4 | 2.77.3 |
+| wp-polls | 3.0.4 - 3.0.5 staged in git | 2.77.3 |
 | wp-postratings | 2.0.2 - 2.1.0 staged in git | 1.91.3 |
-| wp-postviews | 2.0.1 | 1.78.1 |
+| wp-postviews | 2.0.1 - 2.0.2 staged in git | 1.78.1 |
 | wp-print | 3.0.0 | 2.58.3 |
 | wp-relativedate | 2.0.0 | 1.51.1 |
 | wp-serverinfo | 3.0.0 | 2.0.0 |
 | wp-showhide | 3.0.0 | 2.0.0 |
 | wp-stats | 3.0.2 | 2.56.1 |
 | wp-sweep | 2.0.1 | 1.2.0 |
-| wp-useronline | 4.0.4 | 3.0.0 |
+| wp-useronline | 4.0.4 - 4.0.5 staged in git | 3.0.0 |
 
 Two plugins shipped a different major from what the repo long carried, and the
 reasons are kept because they generalise:
