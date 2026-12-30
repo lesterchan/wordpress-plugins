@@ -1,6 +1,6 @@
 # Resume here
 
-State of the consistency programme as of **2026-12-17**. Read this, then
+State of the consistency programme as of **2026-12-30**. Read this, then
 `_standards/STANDARDS.md`, which is the contract everything else follows.
 
 **In one line: the campaign is finished.** All nineteen plugins were released
@@ -10,12 +10,22 @@ is open**.
 What the release itself found is under "Closed before 2026-08-24", and it is
 the campaign's thesis proving itself one last time.
 
-**Twenty-five patch releases have been staged after the campaign and released. Nine
+**Twenty-seven patch releases have been staged after the campaign and released. Seven
 more are staged and not released: wp-ban 2.0.1, wp-dbmanager 4.0.2,
-wp-downloadmanager 2.0.4, wp-draftsforfriends 2.0.3, wp-email 3.0.3, wp-polls
-3.0.5, wp-postratings 2.1.0, wp-postviews 2.0.2 and wp-useronline 4.0.5.**
-Eight of them (all but wp-email) fix the WP-CLI list commands, which answered an
+wp-downloadmanager 2.0.4, wp-draftsforfriends 2.0.3, wp-email 3.0.3,
+wp-postviews 2.0.2 and wp-useronline 4.0.5.**
+Six of them (all but wp-email) fix the WP-CLI list commands, which answered an
 empty list with a sentence whatever `--format` asked for. Only the table says it in words now.
+wp-polls 3.0.5 and wp-postratings 2.1.0 (both released 2026-12-30) carry that fix
+too, and fix a privately reported race: two votes sent at the same moment could
+both be counted for one IP address. The lock was a temp file, unlocked and then
+deleted, so a request holding the old file and one creating its replacement both
+held it, and web servers with separate temp folders never shared it. Both plugins
+now take `GET_LOCK()`, with a name hashed from the database, prefix and id because
+lock names are server-wide, released in a `finally`. The two copies are the same
+code, so change them together. A test for such a lock needs a second `wpdb`: one
+connection may take its own lock twice. The reporter (Javan Rasokat) is getting a
+CVE through WPScan; add the ID to the wp-polls changelog when it arrives.
 wp-dbmanager 4.0.2 fixes an emailed report of data loss: Run SQL Query split
 its input on new lines, so a DELETE or UPDATE pasted across lines ran its first
 line alone and hit every row, and the WHERE line was skipped unreported. It now
@@ -44,8 +54,7 @@ Contributor+ stored XSS through the `wp-email-title` post meta); the patch is
 submitted on its vendor-portal page and awaits Wordfence's approval. The sweep
 that followed (every source a lower-privileged user writes, against every sink,
 §7.2.4) found one more: wp-postratings printed `%POST_TITLE%` raw into the
-stock listings' `title=""`, fixed in the still-unreleased 2.1.0 (`b00063f`,
-pushed).
+stock listings' `title=""`, fixed in 2.1.0 (`b00063f`).
 **The list lives in `bin/verify.py`'s
 SHIPS_AS and §14's table; count from those, never from prose here** (this
 paragraph has been wrong four times). Released 2026-08-24: freemyinternet 1.0.1,
@@ -56,7 +65,8 @@ wp-pagenavi 3.0.1. Released 2026-08-29: wp-postratings 2.0.1. Released
 wp-stats 3.0.1, wp-draftsforfriends 2.0.2. Released 2026-10-02:
 wp-downloadmanager 2.0.2. Released 2026-11-04: wp-polls 3.0.3. Released
 2026-12-10: wp-dbmanager 4.0.1, wp-downloadmanager 2.0.3, wp-email 3.0.1,
-wp-stats 3.0.2, wp-useronline 4.0.3 — write-ups under the dated entries
+wp-stats 3.0.2, wp-useronline 4.0.3. Released 2026-12-30: wp-polls 3.0.5,
+wp-postratings 2.1.0 — write-ups under the dated entries
 below and in each README's changelog. When Lester says ship, the
 `release-wp-plugin` skill is the path. Nothing else waits on any of them.
 
@@ -204,8 +214,7 @@ wp-downloadmanager 173, wp-postratings 137. 787 of the 1,175 are
 annotation work for a quiet afternoon, not a defect; 260 are `argument.type`,
 mostly an int handed to `esc_attr()`.
 
-**Only wp-postratings changed code**, and it is staged at 2.1.0 already, so
-the fixes ride on that release: five unguarded nulls that levels 7 and 8 found
+**Only wp-postratings changed code**, and the fixes went out in its 2.1.0: five unguarded nulls that levels 7 and 8 found
 (`post_or_404()` could return null against a `WP_Post|WP_Error` signature;
 `post_or_die()` dereferenced after a guard PHPStan cannot see through;
 `get_post()` straight into `record( WP_Post )`; two `WP_Comment|null` into
@@ -240,7 +249,7 @@ the tree.
 ## Current state — last verified end to end 2026-09-02
 
 **All nineteen are released, green on CI at their current `HEAD`, and level
-with their remotes; wp-dbmanager 4.0.2 and wp-postratings 2.1.0 are staged in git and not yet released.** The twentieth repository, this one, is
+with their remotes; the opening above lists what is staged and not yet released.** The twentieth repository, this one, is
 level too.
 
 **Every claim in this section moves with the next commit — re-run rather than
